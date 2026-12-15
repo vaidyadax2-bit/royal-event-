@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Event | Royal Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">Royal<span>Events</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#packages">Packages</a>
+            <a href="gallery.html">Gallery</a>
+             <a href="about.html">About</a>
+            <a href="admindasbord.html">Admin</a>
+            <a href="booking.html" class="btn-nav">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Booking Form Section -->
+    <section class="section booking-section">
+        <h2>Event Booking & Consultation</h2>
+        <p class="booking-subtitle">Fill in your event details below and our team will get in touch with you.</p>
+
+        <form id="bookingForm" class="booking-form">
+            <div class="form-group">
+                <label for="clientName">Full Name</label>
+                <input type="text" id="clientName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventType">Event Type</label>
+                <select id="eventType" required>
+                    <option value="">-- Select Event Type --</option>
+                    <option value="Wedding">Wedding Planning</option>
+                    <option value="Birthday">Birthday & Party</option>
+                    <option value="Corporate">Corporate Event</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="packageName">Select Package</label>
+                <select id="packageName" required>
+                    <option value="">-- Select Package --</option>
+                    <option value="Silver Package (₹25,000)">Silver Package (₹25,000)</option>
+                    <option value="Gold Package (₹65,000)">Gold Package (₹65,000)</option>
+                    <option value="Royal Platinum (₹1,50,000)">Royal Platinum (₹1,50,000)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="date" id="eventDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventTime">Event Time</label>
+                <input type="time" id="eventTime" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="guests">Estimated Guests</label>
+                <input type="number" id="guests" min="10" placeholder="e.g. 200" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="notes">Special Requirements / Notes</label>
+                <textarea id="notes" rows="3" placeholder="Any theme preference, venue details, or catering notes..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-main full-width">Submit Booking Request</button>
+        </form>
+
+        <!-- Downloadable Booking Confirmation Card -->
+        <div id="confirmationBox" class="confirmation-wrapper" style="display: none;">
+            <div class="booking-pass-card" id="bookingPassCard">
+                <div class="pass-header">
+                    <div>
+                        <span class="pass-brand">Royal<span>Events</span></span>
+                        <p class="pass-tagline">Official Event Booking Pass</p>
+                    </div>
+                    <div class="pass-badge">CONFIRMED</div>
+                </div>
+
+                <div class="pass-id-bar">
+                    <span>Booking ID: <strong id="cardBookingId">#RE-0000</strong></span>
+                    <span>Booked On: <strong id="cardBookedOn">-</strong></span>
+                </div>
+
+                <div class="pass-details-grid">
+                    <div class="pass-item">
+                        <small>Client Name</small>
+                        <strong id="cardName">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Mobile Number</small>
+                        <strong id="cardPhone">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Event Type</small>
+                        <strong id="cardEventType">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Selected Package</small>
+                        <strong id="cardPackage" style="color: #e94560;">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Event Date</small>
+                        <strong id="cardDate">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Event Time</small>
+                        <strong id="cardTime">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Estimated Guests</small>
+                        <strong id="cardGuests">-</strong>
+                    </div>
+                    <div class="pass-item">
+                        <small>Special Notes</small>
+                        <strong id="cardNotes">-</strong>
+                    </div>
+                </div>
+
+                <div class="pass-footer">
+                    <p>Thank you for choosing Royal Events! Please keep this pass for event verification.</p>
+                </div>
+            </div>
+
+            <div class="pass-actions">
+                <button type="button" onclick="downloadBookingCard()" class="btn-main">⬇ Download Booking Card (PNG)</button>
+                <button type="button" onclick="window.print()" class="btn-card">🖨 Print / Save PDF</button>
+                <a href="index.html" class="btn-card">Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Royal Events & Wedding Planner | BCA Sem 6 Project</p>
+    </footer>
+
+    <script>
+        let currentBookingData = null;
+
+        function formatTime12Hour(time24) {
+            if (!time24) return "Not Specified";
+            const [hourStr, min] = time24.split(":");
+            let hour = parseInt(hourStr, 10);
+            const ampm = hour >= 12 ? "PM" : "AM";
+            hour = hour % 12 || 12;
+            return `${hour}:${min} ${ampm}`;
+        }
+
+        document.getElementById("bookingForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const rawTime = document.getElementById("eventTime").value;
+            const formattedTime = formatTime12Hour(rawTime);
+            const shortId = "RE-" + Math.floor(100000 + Math.random() * 900000);
+            const todayDate = new Date().toLocaleDateString("en-IN");
+
+            const booking = {
+                id: Date.now(),
+                bookingCode: shortId,
+                name: document.getElementById("clientName").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                eventType: document.getElementById("eventType").value,
+                packageName: document.getElementById("packageName").value,
+                eventDate: document.getElementById("eventDate").value,
+                eventTime: formattedTime,
+                guests: document.getElementById("guests").value,
+                notes: document.getElementById("notes").value.trim() || "None",
+                bookedOn: todayDate,
+                status: "Pending"
+            };
+
+            currentBookingData = booking;
+
+            const existingBookings = JSON.parse(localStorage.getItem("royalEventBookings")) || [];
+            existingBookings.push(booking);
+            localStorage.setItem("royalEventBookings", JSON.stringify(existingBookings));
+
+            // Fill Confirmation Card Details
+            document.getElementById("cardBookingId").textContent = "#" + booking.bookingCode;
+            document.getElementById("cardBookedOn").textContent = booking.bookedOn;
+            document.getElementById("cardName").textContent = booking.name;
+            document.getElementById("cardPhone").textContent = booking.phone;
+            document.getElementById("cardEventType").textContent = booking.eventType;
+            document.getElementById("cardPackage").textContent = booking.packageName;
+            document.getElementById("cardDate").textContent = booking.eventDate;
+            document.getElementById("cardTime").textContent = booking.eventTime;
+            document.getElementById("cardGuests").textContent = booking.guests + " Guests";
+            document.getElementById("cardNotes").textContent = booking.notes;
+
+            document.getElementById("bookingForm").style.display = "none";
+            document.getElementById("confirmationBox").style.display = "block";
+        });
+
+        // Generate and Download Booking Card as PNG Image
+        function downloadBookingCard() {
+            if (!currentBookingData) return;
+            const b = currentBookingData;
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 900;
+            canvas.height = 560;
+            const ctx = canvas.getContext("2d");
+
+            // Background
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Outer Border
+            ctx.strokeStyle = "#1a1a2e";
+            ctx.lineWidth = 6;
+            ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+            // Top Dark Header
+            ctx.fillStyle = "#1a1a2e";
+            ctx.fillRect(10, 10, canvas.width - 20, 110);
+
+            // Brand Logo Text
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 34px Segoe UI, sans-serif";
+            ctx.fillText("Royal", 40, 62);
+            ctx.fillStyle = "#e94560";
+            ctx.fillText("Events", 135, 62);
+
+            ctx.fillStyle = "#dddddd";
+            ctx.font = "16px Segoe UI, sans-serif";
+            ctx.fillText("Official Event Booking Confirmation Pass", 40, 92);
+
+            // Confirmed Badge
+            ctx.fillStyle = "#28a745";
+            ctx.fillRect(canvas.width - 200, 40, 160, 42);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 18px Segoe UI, sans-serif";
+            ctx.fillText("BOOKED", canvas.width - 158, 67);
+
+            // Sub Header Bar (Booking ID & Booked Date)
+            ctx.fillStyle = "#f8f9fa";
+            ctx.fillRect(13, 120, canvas.width - 26, 45);
+            ctx.fillStyle = "#1a1a2e";
+            ctx.font = "bold 16px Segoe UI, sans-serif";
+            ctx.fillText(`Booking ID: #${b.bookingCode}`, 40, 148);
+            ctx.fillText(`Booked Date: ${b.bookedOn}`, canvas.width - 260, 148);
+
+            // Details Grid
+            const details = [
+                { label: "CLIENT NAME", value: b.name, x: 40, y: 215 },
+                { label: "MOBILE NUMBER", value: b.phone, x: 470, y: 215 },
+                { label: "EVENT TYPE", value: b.eventType, x: 40, y: 295 },
+                { label: "SELECTED PACKAGE", value: b.packageName, x: 470, y: 295 },
+                { label: "EVENT DATE", value: b.eventDate, x: 40, y: 375 },
+                { label: "EVENT TIME", value: b.eventTime, x: 470, y: 375 },
+                { label: "ESTIMATED GUESTS", value: `${b.guests} Guests`, x: 40, y: 455 },
+                { label: "SPECIAL NOTES", value: b.notes.substring(0, 35), x: 470, y: 455 }
+            ];
+
+            details.forEach(item => {
+                ctx.fillStyle = "#777777";
+                ctx.font = "bold 13px Segoe UI, sans-serif";
+                ctx.fillText(item.label, item.x, item.y);
+
+                ctx.fillStyle = item.label === "SELECTED PACKAGE" ? "#e94560" : "#1a1a2e";
+                ctx.font = "bold 20px Segoe UI, sans-serif";
+                ctx.fillText(item.value, item.x, item.y + 26);
+            });
+
+            // Footer Line
+            ctx.fillStyle = "#1a1a2e";
+            ctx.fillRect(10, canvas.height - 55, canvas.width - 20, 45);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "14px Segoe UI, sans-serif";
+            ctx.fillText("Royal Events & Wedding Planner | Thank you for booking with us!", 40, canvas.height - 27);
+
+            // Trigger Download
+            const link = document.createElement("a");
+            link.download = `RoyalEvents_Booking_${b.bookingCode}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
+    </script>
+
+</body>
+</html>

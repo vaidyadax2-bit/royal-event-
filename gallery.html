@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Gallery | Royal Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">Royal<span>Events</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#packages">Packages</a>
+            <a href="gallery.html" style="color: #e94560; font-weight: bold;">Gallery</a>
+             <a href="about.html">About</a>
+            <a href="admin_login.html">Admin</a>
+            <a href="booking.html" class="btn-nav">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <h2>Our Event Gallery</h2>
+        <p class="booking-subtitle">Explore glimpses of our royal weddings, themed birthdays, and corporate setups.</p>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">All Events</button>
+            <button class="filter-btn" onclick="filterGallery('wedding', this)">Weddings</button>
+            <button class="filter-btn" onclick="filterGallery('birthday', this)">Birthdays</button>
+            <button class="filter-btn" onclick="filterGallery('corporate', this)">Corporate</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            <div class="gallery-item wedding">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Royal Mandap Setup">
+                <div class="gallery-caption">
+                    <h4>Royal Mandap & Floral Decor</h4>
+                    <span>Wedding Planning</span>
+                </div>
+            </div>
+
+            <div class="gallery-item wedding">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Reception Stage">
+                <div class="gallery-caption">
+                    <h4>Grand Reception Lighting</h4>
+                    <span>Wedding Planning</span>
+                </div>
+            </div>
+
+            <div class="gallery-item birthday">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Theme Birthday">
+                <div class="gallery-caption">
+                    <h4>Pastel Balloon & Theme Party</h4>
+                    <span>Birthday & Parties</span>
+                </div>
+            </div>
+
+            <div class="gallery-item birthday">
+                <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=800&q=80" alt="Evening Celebration">
+                <div class="gallery-caption">
+                    <h4>Luxury Candlelight Celebration</h4>
+                    <span>Birthday & Parties</span>
+                </div>
+            </div>
+
+            <div class="gallery-item corporate">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Corporate Conference">
+                <div class="gallery-caption">
+                    <h4>Annual Tech Summit & Stage</h4>
+                    <span>Corporate Events</span>
+                </div>
+            </div>
+
+            <div class="gallery-item corporate">
+                <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Product Launch">
+                <div class="gallery-caption">
+                    <h4>VIP Product Launch Gala</h4>
+                    <span>Corporate Events</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Royal Events & Wedding Planner | BCA Sem 6 Project</p>
+    </footer>
+
+    <script>
+        function filterGallery(category, clickedBtn) {
+            const items = document.querySelectorAll(".gallery-item");
+            const buttons = document.querySelectorAll(".filter-btn");
+
+            buttons.forEach(btn => btn.classList.remove("active"));
+            clickedBtn.classList.add("active");
+
+            items.forEach(item => {
+                if (category === "all" || item.classList.contains(category)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

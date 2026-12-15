@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Royal Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">Royal<span>Events</span> <small style="font-size: 13px; color: #ddd;">(Admin)</small></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="booking.html">Book Now</a>
+            <a href="admin_login.html" class="btn-nav">Admin Login</a>
+        </nav>
+    </header>
+
+    <!-- Login Section -->
+    <section class="section login-section">
+        <h2>Admin Login</h2>
+        <p class="booking-subtitle">Sign in to manage event bookings and requests.</p>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group full-width">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter admin username" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+
+            <p id="loginError" class="error-msg" style="display: none;">Invalid username or password. Please try again.</p>
+
+            <button type="submit" class="btn-main full-width">Login to Dashboard</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Royal Events & Wedding Planner | BCA Sem 6 Project</p>
+    </footer>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value.trim();
+            const errorMsg = document.getElementById("loginError");
+
+            // Demo credentials for BCA project
+            if (user === "admin" && pass === "1234") {
+                sessionStorage.setItem("isRoyalAdminLoggedIn", "true");
+                window.location.href = "admindasbord.html";
+            } else {
+                errorMsg.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>
